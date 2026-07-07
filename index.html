@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Drag and drop an image to detect AI-generated content and inspect its C2PA Content Credentials — entirely in your browser."
+    />
+    <title>AI Image Detector · C2PA Content Credentials</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html {
+        background-color: #0b0d12;
+      }
+      body {
+        margin: 0;
+        background-color: #0b0d12;
+        color: #e7eaf0;
+      }
+      /* Hide content until the stylesheet is applied to avoid a flash of
+         unstyled content (wrong sizes, unstyled text). main.ts adds the
+         `styles-ready` class once style.css has loaded. */
+      #app {
+        opacity: 0;
+      }
+      html.styles-ready #app {
+        opacity: 1;
+        transition: opacity 0.2s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <h1>AI Image Detector</h1>
+        <p class="tagline">
+          Detect AI-generated content and inspect C2PA Content Credentials.
+          <strong>Files stay in your browser</strong> — nothing is uploaded.
+        </p>
+      </header>
+
+      <main>
+        <section
+          id="dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Drag and drop an image, or press Enter to browse files"
+        >
+          <div class="dropzone__inner">
+            <svg
+              class="dropzone__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-6L12 6m0 0 4.5 4.5M12 6v12"
+              />
+            </svg>
+            <p class="dropzone__title">Drag &amp; drop an image here</p>
+            <p class="dropzone__subtitle">
+              or <span class="dropzone__browse">click to browse</span> · JPEG,
+              PNG, WebP, AVIF, TIFF, GIF
+            </p>
+          </div>
+          <input
+            id="file-input"
+            type="file"
+            accept="image/*"
+            hidden
+          />
+        </section>
+
+        <section id="results" class="results" aria-live="polite"></section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Powered by
+          <a
+            href="https://github.com/contentauth/c2pa-js"
+            target="_blank"
+            rel="noopener noreferrer"
+            >@contentauth/c2pa-web</a
+          >. C2PA is a trademark of the
+          <a
+            href="https://c2pa.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Coalition for Content Provenance and Authenticity</a
+          >.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
